@@ -1,0 +1,45 @@
+/* Homepage controls share the same light sweep as the services CTA. */
+body :is(.button, .button-quiet, .darkapi-offer .darkapi-order,
+         .project-orbits-controls button, .back-to-top, .menu-toggle) {
+  background: #131516;
+  border: 1px solid #ffffff38;
+  color: #f3f6f5;
+}
+
+body :is(.button, .button-quiet, .darkapi-offer .darkapi-order,
+         .project-orbits-controls button, .menu-toggle) {
+  position: relative;
+}
+
+body :is(.button, .button-quiet, .darkapi-offer .darkapi-order,
+         .project-orbits-controls button, .back-to-top, .menu-toggle) {
+  overflow: hidden;
+}
+
+body :is(.button, .button-quiet, .darkapi-offer .darkapi-order,
+         .project-orbits-controls button, .back-to-top, .menu-toggle):is(:hover, :focus-visible, :active) {
+  background: #1d2021;
+  border-color: #ffffff65;
+  color: #fff;
+  box-shadow: none;
+}
+
+body :is(.button, .button-quiet, .darkapi-order,
+         .project-orbits-controls button, .back-to-top, .menu-toggle)::after {
+  content: '';
+  position: absolute;
+  inset: -60% auto -60% -80%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, #ffffff35, transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left .65s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body :is(.button, .button-quiet, .darkapi-order,
+           .project-orbits-controls button, .back-to-top, .menu-toggle):is(:hover, :focus-visible, :active)::after {
+    left: 140%;
+  }
+}
+
