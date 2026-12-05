@@ -43,3 +43,14 @@ body :is(.button, .button-quiet, .darkapi-order,
   }
 }
 
+
+.studio-hero .hero-copy .hero-actions > .button {
+  background: rgb(18 23 24 / 42%);
+  border-color: rgb(194 218 216 / 32%);
+  backdrop-filter: blur(5px);
+}
+
+.studio-hero .hero-copy .hero-actions > .button:is(:hover, :focus-visible, :active) {
+  background: rgb(28 36 37 / 58%);
+  border-color: rgb(194 218 216 / 50%);
+}
