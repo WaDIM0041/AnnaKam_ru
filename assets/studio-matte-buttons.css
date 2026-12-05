@@ -43,14 +43,18 @@ body :is(.button, .button-quiet, .darkapi-order,
   }
 }
 
-
-.studio-hero .hero-copy .hero-actions > .button {
-  background: rgb(18 23 24 / 42%);
-  border-color: rgb(194 218 216 / 32%);
-  backdrop-filter: blur(5px);
+.studio-home .studio-hero .hero-copy {
+  display: grid;
+  gap: clamp(18px, 2.6vw, 32px);
+  align-content: center;
+  padding-block: clamp(28px, 4.2vw, 58px);
 }
 
-.studio-hero .hero-copy .hero-actions > .button:is(:hover, :focus-visible, :active) {
-  background: rgb(28 36 37 / 58%);
-  border-color: rgb(194 218 216 / 50%);
+.studio-home .studio-hero .hero-copy > :is(h1, p) {
+  margin-block: 0;
+}
+
+.studio-home .studio-hero .hero-copy > p {
+  max-inline-size: 42ch;
+  text-wrap: pretty;
 }
