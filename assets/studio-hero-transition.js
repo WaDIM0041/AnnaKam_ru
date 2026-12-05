@@ -2,6 +2,7 @@
   const hero = document.querySelector('.studio-hero');
   if (!hero) return;
 
+  const services = document.getElementById("services");
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = value => value * value * (3 - 2 * value);
@@ -11,6 +12,14 @@
   let distance;
 
   function paint() {
+    if (services) {
+      const viewport = document.documentElement.clientHeight;
+      const bounds = services.getBoundingClientRect();
+      const entrance = clamp((viewport - bounds.top) / Math.min(bounds.height || 1, viewport * .82));
+      const travel = clamp((viewport - bounds.top) / (bounds.height + viewport));
+      services.style.setProperty('--services-reveal', ease(entrance));
+      services.style.setProperty('--services-shift', (travel * 2 - 1) * 22 + 'px');
+    }
     const retreat = ease(clamp(progress / .85));
     const fade = ease(clamp((progress - .12) / .88));
     hero.style.setProperty('--hero-photo-scale', 1 - retreat * .24);
