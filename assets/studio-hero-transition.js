@@ -19,13 +19,14 @@
     if (services) {
       const viewport = document.documentElement.clientHeight;
       const bounds = services.getBoundingClientRect();
-      const entrance = clamp((viewport - bounds.top) / Math.min(bounds.height || 1, viewport * .82));
+      const visibleDepth = (viewport - bounds.top) / Math.min(bounds.height || 1, viewport);
+      const entrance = ease(clamp((visibleDepth - .24) / .66));
       const travel = clamp((viewport - bounds.top) / (bounds.height + viewport));
       const departure = ease(clamp((viewport * .8 - bounds.bottom) / (viewport * .8)));
-      services.style.setProperty('--services-reveal', ease(entrance) * (1 - departure));
+      services.style.setProperty('--services-reveal', entrance * (1 - departure));
       services.style.setProperty('--services-scale', 1.09 - departure * .23);
       services.style.setProperty('--services-near-shift', (1 - travel * 2) * 34 + 'px');
-      services.style.setProperty('--services-shift', (travel * 2 - 1) * 22 + 'px');
+      services.style.setProperty('--services-shift', ((1 - entrance) * 74 - departure * 24) + 'px');
     }
   }
 
