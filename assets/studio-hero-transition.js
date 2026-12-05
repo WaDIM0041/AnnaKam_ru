@@ -17,7 +17,10 @@
       const bounds = services.getBoundingClientRect();
       const entrance = clamp((viewport - bounds.top) / Math.min(bounds.height || 1, viewport * .82));
       const travel = clamp((viewport - bounds.top) / (bounds.height + viewport));
-      services.style.setProperty('--services-reveal', ease(entrance));
+      const departure = ease(clamp((viewport * .8 - bounds.bottom) / (viewport * .8)));
+      services.style.setProperty('--services-reveal', ease(entrance) * (1 - departure));
+      services.style.setProperty('--services-scale', 1.09 - departure * .23);
+      services.style.setProperty('--services-near-shift', (1 - travel * 2) * 34 + 'px');
       services.style.setProperty('--services-shift', (travel * 2 - 1) * 22 + 'px');
     }
     const retreat = ease(clamp(progress / .85));
