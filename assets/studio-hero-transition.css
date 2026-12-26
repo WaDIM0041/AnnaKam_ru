@@ -19,7 +19,7 @@
 
 .studio-hero-photo {
   background:
-    linear-gradient(90deg, #020c0de0, #020c0d7a),
+    linear-gradient(90deg, #020c0d99, #020c0d38),
     url("studio-workspace-hero.webp") center top / 100% auto no-repeat;
   mask-image: linear-gradient(#000 66%, transparent);
   opacity: var(--hero-photo-opacity, 1);
