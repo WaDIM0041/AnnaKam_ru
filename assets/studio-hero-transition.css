@@ -123,3 +123,57 @@
 @media (prefers-reduced-motion: reduce) {
   .studio-home #services .services-motion { display: none; }
 }
+/* Mobile cover. The first grid row is reserved for the photograph and the emblem. */
+@media (max-width: 700px) {
+  .studio-home .studio-hero {
+    --cover-height: clamp(340px, 100vw, 490px);
+    padding-top: 0;
+    row-gap: 0;
+  }
+  .studio-home .studio-hero-art {
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    height: var(--cover-height);
+    padding: 0;
+  }
+  .studio-home .studio-emblem {
+    width: clamp(116px, 34vw, 164px);
+    margin: 0;
+    transform: translateY(-9%);
+    filter: drop-shadow(0 2px 6px #000) drop-shadow(0 0 15px #00d9ff55);
+  }
+  .studio-home .studio-emblem .identity-logo {
+    display: block;
+    filter: brightness(1.35);
+  }
+  .studio-home .studio-hero .hero-copy {
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .studio-home .studio-hero-message {
+    grid-row: 3;
+    margin-top: 32px;
+  }
+  .studio-home .studio-hero-photo {
+    background-image: linear-gradient(180deg, #020c0d38, #020c0d26 72%, #031012),
+                      url("studio-workspace-hero.webp");
+    background-position: center top, 62% top;
+    background-size: 100% var(--cover-height), auto var(--cover-height);
+    background-repeat: no-repeat;
+    mask-image: none;
+    transform-origin: center calc(var(--cover-height) / 2);
+  }
+  .studio-home .studio-hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--cover-height);
+    background: radial-gradient(ellipse at 50% 45%, #03101299, transparent 46%);
+  }
+  html[data-cover="light"] .studio-hero-photo {
+    background-image: linear-gradient(180deg, #020c0d12, transparent 70%, #031012),
+                      url("studio-workspace-hero.webp");
+    filter: brightness(1.4);
+  }
+}

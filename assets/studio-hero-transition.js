@@ -10,6 +10,8 @@
   let previousTime;
   let progress = 0;
   let distance;
+  let delay = 0;
+  const scrollProgress = () => clamp((window.scrollY - delay) / distance);
 
   function paint() {
     const retreat = ease(clamp(progress / .85));
@@ -32,7 +34,7 @@
 
   function render(time) {
     frame = null;
-    const target = clamp(window.scrollY / distance);
+    const target = scrollProgress();
     const elapsed = previousTime === undefined ? 16.7 : Math.min(time - previousTime, 50);
     progress += (target - progress) * (1 - Math.exp(-elapsed / 95));
     if (Math.abs(target - progress) < .002) progress = target;
@@ -54,6 +56,13 @@
     hero.style.setProperty('--hero-photo-top', top + 'px');
     hero.style.setProperty('--hero-photo-height', bounds.height + 'px');
     distance = Math.max(220, Math.min(450, (viewport - top) * .62));
+    delay = 0;
+    if (matchMedia('(max-width: 700px)').matches) {
+      const copy = hero.querySelector('.hero-copy');
+      const photoHeight = copy.getBoundingClientRect().top - bounds.top;
+      delay = photoHeight * .55;
+      distance = photoHeight * .85;
+    }
   }
 
   function sync() {
@@ -62,7 +71,7 @@
     previousTime = undefined;
     measure();
     hero.classList.toggle('is-photo-pinned', !motion.matches);
-    progress = motion.matches ? 0 : clamp(window.scrollY / distance);
+    progress = motion.matches ? 0 : scrollProgress();
     paint();
   }
 
