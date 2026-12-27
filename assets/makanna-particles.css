@@ -1,0 +1,9 @@
+
+#makanna-particles{scroll-margin-top:100px}
+.makanna-stage{position:relative;width:100%;height:clamp(500px,54vw,730px);isolation:isolate;touch-action:pan-y;cursor:crosshair}
+.makanna-stage svg,.makanna-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.makanna-stage svg{left:50%;width:min(88.6%,886px);transform:translateX(-50%);filter:drop-shadow(0 0 16px #2ce3e141)}
+.makanna-stage canvas{filter:drop-shadow(0 0 6px #29dcd735)}
+.makanna-stage.ready svg{opacity:0}
+@media(max-width:600px){.makanna-stage{height:clamp(380px,92vw,500px)}}
+@media(prefers-reduced-motion:reduce){.makanna-stage{cursor:default}}
