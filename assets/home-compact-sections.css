@@ -1,0 +1,31 @@
+
+#contact,#faq,#project-pair,#novel,#specialist{scroll-margin-top:100px}
+.decision-panel{padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:14px;background:#0a1515}
+.decision-panel .contact-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,4vw,48px)}
+.decision-panel .contact-copy h2{max-width:16ch}
+.decision-panel .contact-copy .contact-channel{margin-top:8px}
+.decision-panel .studio-request summary{padding:16px 20px;font-size:19px}
+.decision-faq{margin-top:clamp(22px,3vw,36px);padding-top:18px;border-top:1px solid var(--line)}
+.decision-faq h3{margin:0 0 8px;font-size:clamp(19px,2vw,24px)}
+.decision-faq .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 clamp(16px,3vw,36px);max-width:none}
+.decision-faq .faq-list details{padding:8px 0}
+.decision-faq .faq-list summary{font-size:clamp(15px,1.4vw,17px);gap:8px;min-height:32px}
+.decision-faq .faq-list details p{margin:6px 24px 6px 0;line-height:1.55}
+.project-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.project-pair-grid .project-pair-card{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0;padding:clamp(14px,2vw,24px);border:1px solid var(--line);border-radius:14px;background:#0c1719}
+.project-pair-card h2,.studio-home .project-pair-card h2{font-size:clamp(22px,2.1vw,30px);line-height:1.18}
+.project-pair-card p{color:var(--muted);font-size:15px;line-height:1.55}
+.project-pair-card .product-preview{width:100%;margin:0}
+.project-pair-card .product-preview-image{aspect-ratio:16/9}
+.project-pair-card .product-preview-image img,#novel .about-project>a img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover}
+.project-pair-card .hero-actions{gap:8px}
+.project-pair-card .hero-actions .button{white-space:normal}
+@media(max-width:740px){
+ .decision-panel .contact-grid,.project-pair-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .decision-faq .faq-list{grid-template-columns:1fr}
+}
+
+.project-pair-cell{display:flex;min-width:0}
+.project-pair-cell .project-pair-card{width:100%}
